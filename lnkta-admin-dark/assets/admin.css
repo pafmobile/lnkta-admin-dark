@@ -1280,3 +1280,350 @@ body.wp-admin #toplevel_page_lnkta-custom-posts .wp-submenu li.lnkta-cpt-parent-
   background: var(--la-accent);
   opacity: 1;
 }
+
+
+/* v2.0.10 — comprehensive dark pass for classic Elementor switcher,
+   Media Library and Elementor's newer Website Builder / app screens. */
+
+/* Classic page editor: Elementor's switch/edit panel can remain white. */
+body.wp-admin:is(.post-php,.post-new-php) :is(
+  #elementor-editor,
+  #elementor-switch-mode,
+  .elementor-switch-mode,
+  .elementor-editor-active,
+  .elementor-editor-inactive,
+  .elementor-editor-wrapper,
+  .elementor-editor-container,
+  .elementor-editor-content,
+  .elementor-editor-box,
+  .elementor-editor-box-wrapper,
+  .elementor-editor-box__body
+) {
+  background:var(--la-panel)!important;
+  color:var(--la-soft)!important;
+  border-color:var(--la-line)!important;
+  box-shadow:none!important;
+}
+body.wp-admin:is(.post-php,.post-new-php) :is(
+  #elementor-editor,
+  #elementor-switch-mode,
+  .elementor-switch-mode,
+  .elementor-editor-active,
+  .elementor-editor-inactive
+) :is(h1,h2,h3,h4,p,span,label,strong) {
+  color:var(--la-soft)!important;
+}
+
+/* Media Library: main frame, toolbar, sidebar, attachment cards and details. */
+body.wp-admin :is(
+  .media-modal,
+  .media-modal-content,
+  .media-frame,
+  .media-frame-content,
+  .media-frame-title,
+  .media-frame-router,
+  .media-frame-toolbar,
+  .media-toolbar,
+  .media-sidebar,
+  .media-menu,
+  .media-router,
+  .attachments-browser,
+  .attachments-wrapper,
+  .attachment-details,
+  .attachment-info,
+  .media-embed,
+  .media-embed-sidebar,
+  .media-sidebar .setting,
+  .media-frame .attachments-browser .media-toolbar
+) {
+  background:var(--la-panel)!important;
+  color:var(--la-soft)!important;
+  border-color:var(--la-line)!important;
+  box-shadow:none!important;
+}
+body.wp-admin .media-menu > a,
+body.wp-admin .media-router .media-menu-item,
+body.wp-admin .media-frame .media-menu-item,
+body.wp-admin .media-toolbar label,
+body.wp-admin .attachment-details :is(label,p,span,strong,h2,h3) {
+  color:var(--la-soft)!important;
+}
+body.wp-admin .media-menu > a.active,
+body.wp-admin .media-router .media-menu-item.active,
+body.wp-admin .media-frame .media-menu-item.active {
+  background:#303031!important;
+  color:var(--la-text)!important;
+  border-color:var(--la-accent)!important;
+}
+body.wp-admin .attachment,
+body.wp-admin .attachment .attachment-preview,
+body.wp-admin .attachment .thumbnail,
+body.wp-admin .attachment .thumbnail::after,
+body.wp-admin .media-frame .attachment .attachment-preview {
+  background:var(--la-panel)!important;
+  border-color:var(--la-line)!important;
+  box-shadow:none!important;
+}
+body.wp-admin .attachment .filename,
+body.wp-admin .attachment .filename div,
+body.wp-admin .attachment .attachment-preview .filename {
+  background:#202021!important;
+  color:var(--la-text)!important;
+}
+body.wp-admin .attachment.details,
+body.wp-admin .attachment.selected {
+  box-shadow:inset 0 0 0 3px var(--la-accent)!important;
+}
+body.wp-admin .media-frame :is(input[type=text],input[type=search],select,textarea),
+body.wp-admin .media-sidebar :is(input[type=text],input[type=search],select,textarea) {
+  background:var(--la-input)!important;
+  color:var(--la-text)!important;
+  border-color:#56504b!important;
+}
+
+/* Elementor app / Website Builder / Quick Start / settings screens.
+   Scope to Elementor app roots so normal wp-admin content is untouched. */
+body.wp-admin :is(
+  #elementor-app,
+  #e-app,
+  .elementor-app,
+  .e-app,
+  .e-app-wrapper,
+  .e-app-layout,
+  .e-app-content,
+  .e-app-main,
+  .e-app-view,
+  .e-admin-page,
+  .e-admin-page__content,
+  .elementor-admin-page
+) {
+  background:var(--la-bg)!important;
+  color:var(--la-soft)!important;
+}
+
+/* Common Elementor React surfaces. */
+body.wp-admin :is(
+  #elementor-app,
+  #e-app,
+  .elementor-app,
+  .e-app,
+  .e-admin-page,
+  .elementor-admin-page
+) :is(
+  main,aside,nav,header,footer,
+  .MuiPaper-root,
+  .MuiCard-root,
+  .MuiDrawer-paper,
+  .MuiAppBar-root,
+  .MuiPopover-paper,
+  .MuiDialog-paper,
+  .MuiMenu-paper,
+  .e-card,
+  .e-panel,
+  .e-section,
+  .e-content,
+  .e-page,
+  .e-sidebar,
+  .e-navigation,
+  .e-settings,
+  .e-settings-section,
+  .e-settings-section__content,
+  .e-settings-section__body,
+  .e-tab-content,
+  .e-admin-content,
+  .e-admin-header,
+  .e-admin-menu,
+  .e-admin-menu__content,
+  .e-admin-menu__main,
+  .e-admin-nav-menu,
+  .e-admin-nav-menu__item
+) {
+  background-color:var(--la-panel)!important;
+  color:var(--la-soft)!important;
+  border-color:var(--la-line)!important;
+  box-shadow:none!important;
+}
+
+/* Elementor app typography and icons. */
+body.wp-admin :is(
+  #elementor-app,
+  #e-app,
+  .elementor-app,
+  .e-app,
+  .e-admin-page,
+  .elementor-admin-page
+) :is(
+  h1,h2,h3,h4,h5,h6,
+  p,span,label,small,strong,li,
+  .MuiTypography-root,
+  .MuiFormLabel-root,
+  .MuiInputLabel-root,
+  .MuiSvgIcon-root
+) {
+  color:var(--la-soft)!important;
+}
+body.wp-admin :is(
+  #elementor-app,
+  #e-app,
+  .elementor-app,
+  .e-app,
+  .e-admin-page,
+  .elementor-admin-page
+) :is(h1,h2,h3,h4,strong,.e-title,.e-heading) {
+  color:var(--la-text)!important;
+}
+
+/* Elementor app controls. */
+body.wp-admin :is(
+  #elementor-app,
+  #e-app,
+  .elementor-app,
+  .e-app,
+  .e-admin-page,
+  .elementor-admin-page
+) :is(
+  input:not([type=checkbox]):not([type=radio]),
+  textarea,
+  select,
+  .MuiInputBase-root,
+  .MuiOutlinedInput-root,
+  .MuiSelect-select,
+  .MuiAutocomplete-inputRoot
+) {
+  background:var(--la-input)!important;
+  color:var(--la-text)!important;
+  border-color:#56504b!important;
+}
+body.wp-admin :is(
+  #elementor-app,
+  #e-app,
+  .elementor-app,
+  .e-app,
+  .e-admin-page,
+  .elementor-admin-page
+) :is(
+  .MuiButton-outlined,
+  .MuiButton-text,
+  button:not(.MuiButton-containedPrimary),
+  a.e-button
+) {
+  background:var(--la-input)!important;
+  color:var(--la-text)!important;
+  border-color:#595149!important;
+}
+body.wp-admin :is(
+  #elementor-app,
+  #e-app,
+  .elementor-app,
+  .e-app,
+  .e-admin-page,
+  .elementor-admin-page
+) :is(
+  .MuiButton-containedPrimary,
+  .MuiButton-contained,
+  .e-button-primary
+) {
+  background:var(--la-accent)!important;
+  color:#151516!important;
+  border-color:var(--la-accent)!important;
+}
+
+/* Elementor marketing/onboarding cards: keep imagery intact but darken card chrome. */
+body.wp-admin :is(
+  #elementor-app,
+  #e-app,
+  .elementor-app,
+  .e-app,
+  .e-admin-page,
+  .elementor-admin-page
+) :is(
+  [class*="card"],
+  [class*="Card"],
+  [class*="panel"],
+  [class*="Panel"],
+  [class*="section"],
+  [class*="Section"]
+) {
+  border-color:var(--la-line)!important;
+}
+body.wp-admin :is(
+  #elementor-app,
+  #e-app,
+  .elementor-app,
+  .e-app,
+  .e-admin-page,
+  .elementor-admin-page
+) :is(
+  [class*="card"],
+  [class*="Card"],
+  [class*="panel"],
+  [class*="Panel"],
+  [class*="section"],
+  [class*="Section"]
+):not(:has(img)):not(:has(video)) {
+  background-color:var(--la-panel)!important;
+  color:var(--la-soft)!important;
+}
+
+/* Preserve media/image previews and colorful Elementor promotional artwork. */
+body.wp-admin :is(
+  #elementor-app,
+  #e-app,
+  .elementor-app,
+  .e-app,
+  .e-admin-page,
+  .elementor-admin-page,
+  .media-frame
+) :is(img,video,canvas,svg image) {
+  background:transparent!important;
+}
+
+/* Better separators in the newer Elementor left navigation. */
+body.wp-admin :is(
+  #elementor-app,
+  #e-app,
+  .elementor-app,
+  .e-app,
+  .e-admin-page,
+  .elementor-admin-page
+) :is(
+  .e-admin-menu__item,
+  .e-admin-nav-menu__item,
+  [role="menuitem"],
+  [role="tab"]
+) {
+  color:var(--la-soft)!important;
+}
+body.wp-admin :is(
+  #elementor-app,
+  #e-app,
+  .elementor-app,
+  .e-app,
+  .e-admin-page,
+  .elementor-admin-page
+) :is(
+  .e-admin-menu__item:hover,
+  .e-admin-nav-menu__item:hover,
+  [role="menuitem"]:hover,
+  [role="tab"]:hover
+) {
+  background:#292728!important;
+  color:var(--la-text)!important;
+}
+body.wp-admin :is(
+  #elementor-app,
+  #e-app,
+  .elementor-app,
+  .e-app,
+  .e-admin-page,
+  .elementor-admin-page
+) :is(
+  .e-admin-menu__item.active,
+  .e-admin-nav-menu__item.active,
+  [role="menuitem"][aria-current="page"],
+  [role="tab"][aria-selected="true"]
+) {
+  background:#303031!important;
+  color:var(--la-accent-hover)!important;
+  box-shadow:inset 3px 0 0 var(--la-accent)!important;
+}
