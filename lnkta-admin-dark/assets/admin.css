@@ -1627,3 +1627,278 @@ body.wp-admin :is(
   color:var(--la-accent-hover)!important;
   box-shadow:inset 3px 0 0 var(--la-accent)!important;
 }
+
+
+/* v2.0.11 — Elementor native dark palette + full Breeze admin dark theme. */
+
+/* Elementor 4 / Editor One uses its own palette variables.
+   Override the palette at the admin root so React/MUI components inherit dark mode. */
+body.wp-admin,
+body.wp-admin #elementor-app,
+body.wp-admin #e-app,
+body.wp-admin .elementor-app,
+body.wp-admin .e-app,
+body.wp-admin .elementor-admin-page,
+body.wp-admin .e-admin-page {
+  --e-one-palette-text-primary: var(--la-text) !important;
+  --e-one-palette-text-secondary: var(--la-soft) !important;
+  --e-one-palette-text-tertiary: var(--la-muted) !important;
+  --e-one-palette-text-disabled: #6f6b66 !important;
+
+  --e-one-palette-primary-light: var(--la-accent-hover) !important;
+  --e-one-palette-primary-main: var(--la-accent) !important;
+  --e-one-palette-primary-dark: #a95228 !important;
+  --e-one-palette-primary-contrast-text: #151516 !important;
+  --e-one-palette-primary-contrastText: #151516 !important;
+
+  --e-one-palette-action-active: var(--la-text) !important;
+  --e-one-palette-action-hover: rgba(255,255,255,.07) !important;
+  --e-one-palette-action-selected: rgba(207,111,56,.18) !important;
+  --e-one-palette-action-focus: rgba(207,111,56,.14) !important;
+  --e-one-palette-action-disabled: rgba(235,227,212,.32) !important;
+  --e-one-palette-action-disabled-background: rgba(255,255,255,.08) !important;
+  --e-one-palette-divider: rgba(255,255,255,.12) !important;
+
+  --e-one-palette-background-default: var(--la-bg) !important;
+  --e-one-palette-background-paper: var(--la-panel) !important;
+  --e-one-palette-common-black: #000 !important;
+  --e-one-palette-common-white: var(--la-text) !important;
+
+  /* Elementor admin/app variables used outside Editor One. */
+  --e-a-bg-default: var(--la-bg) !important;
+  --e-a-bg-active: #292728 !important;
+  --e-a-bg-hover: #292728 !important;
+  --e-a-bg-primary: var(--la-panel) !important;
+  --e-a-bg-secondary: #202021 !important;
+  --e-a-bg-disabled: #252526 !important;
+  --e-a-color-txt: var(--la-soft) !important;
+  --e-a-color-txt-muted: var(--la-muted) !important;
+  --e-a-color-txt-accent: var(--la-accent-hover) !important;
+  --e-a-color-primary: var(--la-accent) !important;
+  --e-a-border-color: var(--la-line) !important;
+  --e-a-border-color-bold: #56504b !important;
+}
+
+/* Elementor app roots and shells. */
+body.wp-admin :is(
+  #elementor-app,#e-app,.elementor-app,.e-app,
+  .elementor-admin-page,.e-admin-page,
+  .e-app-layout,.e-app-main,.e-app-content,.e-app-view,
+  .e-app__content,.e-app__main,.e-app__sidebar,
+  .e-one-app,.e-one-app__content,.e-one-app__sidebar,
+  .css-1u2w381,.css-1f8qj6x
+) {
+  background-color:var(--la-bg)!important;
+  color:var(--la-soft)!important;
+}
+
+/* React/MUI surface classes used across Elementor's Quick Start, Settings,
+   Tools, Templates, System, onboarding and Website Builder. */
+body.wp-admin :is(
+  #elementor-app,#e-app,.elementor-app,.e-app,
+  .elementor-admin-page,.e-admin-page
+) :is(
+  .MuiPaper-root,.MuiCard-root,.MuiDrawer-paper,.MuiAppBar-root,
+  .MuiDialog-paper,.MuiPopover-paper,.MuiMenu-paper,
+  .MuiAccordion-root,.MuiAccordionSummary-root,.MuiAccordionDetails-root,
+  .MuiTable-root,.MuiTableHead-root,.MuiTableBody-root,.MuiTableRow-root,
+  .MuiTableCell-root,.MuiTabs-root,.MuiTab-root,
+  .e-card,.e-panel,.e-section,.e-content,.e-page,.e-sidebar,
+  .e-settings,.e-settings-section,.e-settings-section__header,
+  .e-settings-section__content,.e-settings-section__body,
+  .e-admin-content,.e-admin-header,.e-admin-menu,.e-admin-menu__content,
+  .e-admin-menu__main,.e-admin-nav-menu,.e-admin-nav-menu__item,
+  [class*="MuiPaper-root"],[class*="MuiCard-root"],
+  [class*="e-app"],[class*="e-admin"]
+) {
+  background-color:var(--la-panel)!important;
+  color:var(--la-soft)!important;
+  border-color:var(--la-line)!important;
+}
+
+/* Elementor text/controls, including generated MUI classes. */
+body.wp-admin :is(
+  #elementor-app,#e-app,.elementor-app,.e-app,
+  .elementor-admin-page,.e-admin-page
+) :is(
+  .MuiTypography-root,.MuiFormLabel-root,.MuiInputLabel-root,
+  .MuiFormHelperText-root,.MuiListItemText-primary,.MuiListItemText-secondary,
+  .MuiSvgIcon-root,h1,h2,h3,h4,h5,h6,p,span,label,small,strong,li
+) {
+  color:var(--la-soft)!important;
+}
+body.wp-admin :is(
+  #elementor-app,#e-app,.elementor-app,.e-app,
+  .elementor-admin-page,.e-admin-page
+) :is(
+  input:not([type=checkbox]):not([type=radio]),textarea,select,
+  .MuiInputBase-root,.MuiOutlinedInput-root,.MuiFilledInput-root,
+  .MuiSelect-select,.MuiAutocomplete-inputRoot
+) {
+  background-color:var(--la-input)!important;
+  color:var(--la-text)!important;
+  border-color:#56504b!important;
+}
+body.wp-admin :is(
+  #elementor-app,#e-app,.elementor-app,.e-app,
+  .elementor-admin-page,.e-admin-page
+) :is(
+  .MuiButton-root,.MuiIconButton-root,.MuiToggleButton-root,
+  [role="tab"],[role="menuitem"]
+) {
+  color:var(--la-soft)!important;
+  border-color:var(--la-line)!important;
+}
+body.wp-admin :is(
+  #elementor-app,#e-app,.elementor-app,.e-app,
+  .elementor-admin-page,.e-admin-page
+) :is(
+  .MuiButton-root:hover,.MuiIconButton-root:hover,.MuiToggleButton-root:hover,
+  [role="tab"]:hover,[role="menuitem"]:hover
+) {
+  background-color:#292728!important;
+  color:var(--la-text)!important;
+}
+body.wp-admin :is(
+  #elementor-app,#e-app,.elementor-app,.e-app,
+  .elementor-admin-page,.e-admin-page
+) :is(
+  .Mui-selected,[aria-selected="true"],[aria-current="page"]
+) {
+  background-color:#303031!important;
+  color:var(--la-accent-hover)!important;
+}
+
+/* Elementor app blank/page backgrounds that sit outside cards. */
+body.wp-admin[class*="elementor"] :is(
+  #wpbody-content,#wpbody,.wrap,
+  .elementor-admin-page,.e-admin-page,.e-admin-page__content,
+  .elementor-app,.e-app,#elementor-app,#e-app
+) {
+  background-color:var(--la-bg)!important;
+}
+
+/* Breeze: its admin stylesheet hard-codes light surfaces. */
+body.wp-admin .breeze-box,
+body.wp-admin .breeze-box .br-menu,
+body.wp-admin .breeze-box .br-container,
+body.wp-admin .breeze-box .br-options,
+body.wp-admin .breeze-box .br-options section,
+body.wp-admin .breeze-box .br-option-group,
+body.wp-admin .breeze-box #faq-content {
+  background:var(--la-bg)!important;
+  color:var(--la-soft)!important;
+  border-color:var(--la-line)!important;
+}
+body.wp-admin .breeze-box .br-container,
+body.wp-admin .breeze-box .br-options {
+  background:var(--la-panel)!important;
+}
+body.wp-admin .breeze-box .br-link,
+body.wp-admin .breeze-box .br-link a {
+  background:transparent!important;
+  color:var(--la-soft)!important;
+  border-color:var(--la-line)!important;
+}
+body.wp-admin .breeze-box .br-link:hover,
+body.wp-admin .breeze-box .br-link:hover a {
+  background:#292728!important;
+  color:var(--la-text)!important;
+}
+body.wp-admin .breeze-box .br-link.br-active,
+body.wp-admin .breeze-box .br-link.br-active a {
+  background:#303031!important;
+  color:var(--la-accent-hover)!important;
+}
+body.wp-admin .breeze-box .br-options section .br-section-title,
+body.wp-admin .breeze-box .br-options section .br-option-item,
+body.wp-admin .breeze-box .br-options section .br-option-group .br-option-item,
+body.wp-admin .breeze-box .br-options section .br-option-group .section-title,
+body.wp-admin .breeze-box .br-network-only {
+  background:var(--la-panel)!important;
+  color:var(--la-soft)!important;
+  border-color:var(--la-line)!important;
+}
+body.wp-admin .breeze-box .br-options section .br-section-title,
+body.wp-admin .breeze-box .br-options section .br-option-group .section-title,
+body.wp-admin .breeze-box .br-options section .br-option-item .br-label .br-option-text {
+  color:var(--la-text)!important;
+}
+body.wp-admin .breeze-box .br-options section .br-option-item p:not(.br-important),
+body.wp-admin .breeze-box .br-note,
+body.wp-admin .breeze-box .br-file-text,
+body.wp-admin .breeze-box label,
+body.wp-admin .breeze-box span {
+  color:var(--la-soft)!important;
+}
+
+/* Breeze fields. */
+body.wp-admin .breeze-box :is(
+  input[type=text],input[type=search],input[type=number],input[type=url],
+  input[type=password],textarea,select
+) {
+  background:var(--la-input)!important;
+  color:var(--la-text)!important;
+  border-color:#56504b!important;
+  box-shadow:none!important;
+}
+body.wp-admin .breeze-box :is(input,textarea)::placeholder {
+  color:var(--la-muted)!important;
+}
+body.wp-admin .breeze-box .br-doublecheck-color-picker,
+body.wp-admin .breeze-box .br-blue-button-reverse,
+body.wp-admin .breeze-box #breeze_import_settings::before,
+body.wp-admin .breeze-box .br-label-for-file::before {
+  background:var(--la-input)!important;
+  color:var(--la-accent-hover)!important;
+  border-color:var(--la-accent)!important;
+}
+
+/* Breeze switches/radios. */
+body.wp-admin .breeze-box .br-see-state::before {
+  background:#3a393a!important;
+}
+body.wp-admin .breeze-box .br-see-state::after {
+  background:#62605e!important;
+  color:var(--la-text)!important;
+}
+body.wp-admin .breeze-box input:checked + .br-see-state::before {
+  background:rgba(207,111,56,.25)!important;
+}
+body.wp-admin .breeze-box input:checked + .br-see-state::after {
+  background:var(--la-accent)!important;
+  color:#151516!important;
+}
+body.wp-admin .breeze-box .br-radio input[type=radio] + .radio-label:before {
+  background:var(--la-input)!important;
+  border-color:#77716b!important;
+}
+body.wp-admin .breeze-box .br-radio input[type=radio]:checked + .radio-label:before {
+  background:var(--la-accent)!important;
+  box-shadow:inset 0 0 0 4px var(--la-input)!important;
+}
+
+/* Breeze buttons. */
+body.wp-admin .breeze-box :is(
+  .simple-btn,.br-blue-button,.br-submit input[type=submit],
+  input[type=submit].button-primary
+) {
+  background:var(--la-accent)!important;
+  color:#151516!important;
+  border-color:var(--la-accent)!important;
+}
+body.wp-admin .breeze-box :is(
+  .simple-btn,.br-blue-button,.br-submit input[type=submit]
+):hover {
+  background:var(--la-accent-hover)!important;
+  border-color:var(--la-accent-hover)!important;
+}
+
+/* Breeze notices/dialogs/help. */
+body.wp-admin .breeze-box :is(
+  .br-notice,.notice,.br-popup,.br-modal,.faq-block,.faq-answer
+) {
+  background:var(--la-panel)!important;
+  color:var(--la-soft)!important;
+  border-color:var(--la-line)!important;
+}
