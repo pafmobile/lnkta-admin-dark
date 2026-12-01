@@ -1902,3 +1902,134 @@ body.wp-admin .breeze-box :is(
   color:var(--la-soft)!important;
   border-color:var(--la-line)!important;
 }
+
+
+/* v2.0.12 — Elementor Website Builder left navigation rail/sidebar. */
+body.wp-admin :is(
+  #elementor-app,#e-app,.elementor-app,.e-app,
+  .elementor-admin-page,.e-admin-page
+) :is(
+  aside,
+  nav,
+  [class*="sidebar"],
+  [class*="Sidebar"],
+  [class*="navigation"],
+  [class*="Navigation"],
+  [class*="menu"],
+  [class*="Menu"]
+) {
+  background-color:var(--la-panel)!important;
+  color:var(--la-soft)!important;
+  border-color:var(--la-line)!important;
+}
+
+/* Left rail/header/search area. */
+body.wp-admin :is(
+  #elementor-app,#e-app,.elementor-app,.e-app,
+  .elementor-admin-page,.e-admin-page
+) :is(
+  .MuiDrawer-paper,
+  [class*="MuiDrawer"],
+  [class*="sidebar"] > *,
+  [class*="Sidebar"] > *,
+  [class*="navigation"] > *,
+  [class*="Navigation"] > *
+) {
+  background-color:var(--la-panel)!important;
+  color:var(--la-soft)!important;
+  border-color:var(--la-line)!important;
+}
+
+/* Navigation entries and submenu entries. */
+body.wp-admin :is(
+  #elementor-app,#e-app,.elementor-app,.e-app,
+  .elementor-admin-page,.e-admin-page
+) :is(
+  [role="menuitem"],
+  [role="treeitem"],
+  [role="button"],
+  .MuiListItem-root,
+  .MuiListItemButton-root,
+  .MuiListSubheader-root,
+  .MuiCollapse-root,
+  [class*="menu-item"],
+  [class*="menuItem"],
+  [class*="navigation-item"],
+  [class*="navigationItem"]
+) {
+  background-color:transparent!important;
+  color:var(--la-soft)!important;
+  border-color:var(--la-line)!important;
+}
+
+/* Nested submenu groups should remain dark. */
+body.wp-admin :is(
+  #elementor-app,#e-app,.elementor-app,.e-app,
+  .elementor-admin-page,.e-admin-page
+) :is(
+  .MuiCollapse-wrapper,
+  .MuiCollapse-wrapperInner,
+  ul,ol
+) {
+  background-color:var(--la-panel)!important;
+  border-color:var(--la-line)!important;
+}
+
+/* Hover/current/selected states. */
+body.wp-admin :is(
+  #elementor-app,#e-app,.elementor-app,.e-app,
+  .elementor-admin-page,.e-admin-page
+) :is(
+  [role="menuitem"]:hover,
+  [role="treeitem"]:hover,
+  .MuiListItemButton-root:hover,
+  [class*="menu-item"]:hover,
+  [class*="menuItem"]:hover,
+  [class*="navigation-item"]:hover,
+  [class*="navigationItem"]:hover
+) {
+  background-color:#292728!important;
+  color:var(--la-text)!important;
+}
+body.wp-admin :is(
+  #elementor-app,#e-app,.elementor-app,.e-app,
+  .elementor-admin-page,.e-admin-page
+) :is(
+  [aria-current="page"],
+  [aria-selected="true"],
+  .Mui-selected,
+  .active,
+  [class*="is-active"],
+  [class*="isActive"]
+) {
+  background-color:#303031!important;
+  color:var(--la-accent-hover)!important;
+}
+
+/* Search/header blocks in the left rail. */
+body.wp-admin :is(
+  #elementor-app,#e-app,.elementor-app,.e-app,
+  .elementor-admin-page,.e-admin-page
+) :is(
+  input[type="search"],
+  input[type="text"],
+  .MuiInputBase-root,
+  .MuiOutlinedInput-root
+) {
+  background-color:var(--la-input)!important;
+  color:var(--la-text)!important;
+  border-color:#56504b!important;
+}
+
+/* Icons/text in sidebar. */
+body.wp-admin :is(
+  #elementor-app,#e-app,.elementor-app,.e-app,
+  .elementor-admin-page,.e-admin-page
+) :is(
+  .MuiListItemIcon-root,
+  .MuiSvgIcon-root,
+  [class*="icon"],
+  [class*="Icon"]
+) {
+  color:var(--la-soft)!important;
+}
