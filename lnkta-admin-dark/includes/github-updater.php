@@ -6,7 +6,7 @@
 if (!defined('ABSPATH')) { exit; }
 
 final class LNKTA_Admin_Dark_GitHub_Updater {
-    const VERSION = '2.0.11';
+    const VERSION = '2.0.12';
     const REPO = 'pafmobile/lnkta-admin-dark';
     const SLUG = 'lnkta-admin-dark';
     const FILE = 'lnkta-admin-dark/lnkta-admin-dark.php';
@@ -123,7 +123,7 @@ final class LNKTA_Admin_Dark_GitHub_Updater {
         $release = self::release();
         if (!$release) { return $result; }
         return (object) array(
-            'name' => 'LNKTA Admin Dark — Lens Archive',
+            'name' => 'LNKTA Admin Dark',
             'slug' => self::SLUG,
             'version' => $release['version'],
             'author' => 'LNKTA',
