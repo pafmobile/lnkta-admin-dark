@@ -1,8 +1,8 @@
 <?php
 /**
- * Plugin Name: LNKTA Admin Dark — Lens Archive
+ * Plugin Name: LNKTA Admin Dark
  * Description: Flat dark WordPress admin UI with grouped Custom Posts and Plugins Options menus.
- * Version: 2.0.11
+ * Version: 2.0.12
  * Author: LNKTA
  * License: GPL-2.0-or-later
  * Update URI: https://github.com/pafmobile/lnkta-admin-dark
@@ -12,7 +12,7 @@ if (!defined('ABSPATH')) { exit; }
 require_once __DIR__ . '/includes/github-updater.php';
 
 add_action('admin_enqueue_scripts', function () {
-    wp_enqueue_style('lnkta-admin-dark', plugins_url('assets/admin.css', __FILE__), array(), '2.0.11');
+    wp_enqueue_style('lnkta-admin-dark', plugins_url('assets/admin.css', __FILE__), array(), '2.0.12');
 }, 999);
 
 add_filter('tiny_mce_before_init', function ($settings) {
