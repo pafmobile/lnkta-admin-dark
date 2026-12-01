@@ -2,7 +2,7 @@
 /**
  * Plugin Name: LNKTA Admin Dark — Lens Archive
  * Description: Flat dark WordPress admin UI with grouped Custom Posts and Plugins Options menus.
- * Version: 2.0.8
+ * Version: 2.0.9
  * Author: LNKTA
  * License: GPL-2.0-or-later
  * Update URI: https://github.com/pafmobile/lnkta-admin-dark
@@ -12,7 +12,7 @@ if (!defined('ABSPATH')) { exit; }
 require_once __DIR__ . '/includes/github-updater.php';
 
 add_action('admin_enqueue_scripts', function () {
-    wp_enqueue_style('lnkta-admin-dark', plugins_url('assets/admin.css', __FILE__), array(), '2.0.8');
+    wp_enqueue_style('lnkta-admin-dark', plugins_url('assets/admin.css', __FILE__), array(), '2.0.9');
 }, 999);
 
 add_filter('tiny_mce_before_init', function ($settings) {
@@ -21,6 +21,33 @@ add_filter('tiny_mce_before_init', function ($settings) {
     $settings['content_style'] = (isset($settings['content_style']) ? $settings['content_style'] . ' ' : '') . $css;
     return $settings;
 });
+
+/**
+ * Keep the native Page Attributes metabox registered after other plugins
+ * have finished altering metaboxes. This does not override Screen Options:
+ * if the user hides pageparentdiv, WordPress can still keep it hidden.
+ */
+add_action('add_meta_boxes', function ($post_type, $post) {
+    if (!is_admin()) { return; }
+    $object = get_post_type_object($post_type);
+    if (!$object) { return; }
+
+    $needs_page_attributes = ($post_type === 'page')
+        || !empty($object->hierarchical)
+        || post_type_supports($post_type, 'page-attributes');
+
+    if (!$needs_page_attributes) { return; }
+
+    add_meta_box(
+        'pageparentdiv',
+        __('Page Attributes'),
+        'page_attributes_meta_box',
+        $post_type,
+        'side',
+        'core'
+    );
+}, 99999, 2);
+
 
 /** Menu presentation only: do not unregister or change the plugin's original page hooks. */
 add_action('admin_menu', function () {
