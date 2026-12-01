@@ -2,7 +2,7 @@
 /**
  * Plugin Name: LNKTA Admin Dark — Lens Archive
  * Description: Flat dark WordPress admin UI with grouped Custom Posts and Plugins Options menus.
- * Version: 2.0.9
+ * Version: 2.0.10
  * Author: LNKTA
  * License: GPL-2.0-or-later
  * Update URI: https://github.com/pafmobile/lnkta-admin-dark
@@ -12,7 +12,7 @@ if (!defined('ABSPATH')) { exit; }
 require_once __DIR__ . '/includes/github-updater.php';
 
 add_action('admin_enqueue_scripts', function () {
-    wp_enqueue_style('lnkta-admin-dark', plugins_url('assets/admin.css', __FILE__), array(), '2.0.9');
+    wp_enqueue_style('lnkta-admin-dark', plugins_url('assets/admin.css', __FILE__), array(), '2.0.10');
 }, 999);
 
 add_filter('tiny_mce_before_init', function ($settings) {
@@ -22,32 +22,40 @@ add_filter('tiny_mce_before_init', function ($settings) {
     return $settings;
 });
 
+
 /**
- * Keep the native Page Attributes metabox registered after other plugins
- * have finished altering metaboxes. This does not override Screen Options:
- * if the user hides pageparentdiv, WordPress can still keep it hidden.
+ * Hide only the Dynamic Visibility / Novamiria promotional notice.
+ * Real errors, warnings, security notices and update notices remain visible.
  */
-add_action('add_meta_boxes', function ($post_type, $post) {
-    if (!is_admin()) { return; }
-    $object = get_post_type_object($post_type);
-    if (!$object) { return; }
+add_action('admin_footer', function () {
+    ?>
+    <script>
+    (function () {
+        function hideNovamiriaPromo(root) {
+            (root || document).querySelectorAll('.dce-generic-notice').forEach(function (notice) {
+                var text = (notice.textContent || '').toLowerCase();
+                if (
+                    text.indexOf('novamiria') !== -1 ||
+                    text.indexOf('your ai agent builds inside your wordpress') !== -1 ||
+                    text.indexOf('discover novamiria') !== -1
+                ) {
+                    notice.style.display = 'none';
+                    notice.setAttribute('aria-hidden', 'true');
+                }
+            });
+        }
 
-    $needs_page_attributes = ($post_type === 'page')
-        || !empty($object->hierarchical)
-        || post_type_supports($post_type, 'page-attributes');
+        hideNovamiriaPromo(document);
 
-    if (!$needs_page_attributes) { return; }
-
-    add_meta_box(
-        'pageparentdiv',
-        __('Page Attributes'),
-        'page_attributes_meta_box',
-        $post_type,
-        'side',
-        'core'
-    );
-}, 99999, 2);
-
+        if ('MutationObserver' in window) {
+            new MutationObserver(function () {
+                hideNovamiriaPromo(document);
+            }).observe(document.body, { childList: true, subtree: true });
+        }
+    }());
+    </script>
+    <?php
+}, 9999);
 
 /** Menu presentation only: do not unregister or change the plugin's original page hooks. */
 add_action('admin_menu', function () {
