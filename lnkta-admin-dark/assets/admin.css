@@ -2033,3 +2033,35 @@ body.wp-admin :is(
 ) {
   color:var(--la-soft)!important;
 }
+
+/* v2.0.13 — PublishPress Capabilities native dashboard and settings. */
+body.wp-admin :is(.publishpress-caps-manage,.pp-capability-menus-wrapper,#ppc-capabilities-wrapper,.pp-capabilities-sidebar) {
+  color:var(--la-soft)!important;
+  background-color:var(--la-bg)!important;
+  color-scheme:dark;
+}
+body.wp-admin .publishpress-caps-manage .dashboard-settings-boxes .dashboard-settings-box,
+body.wp-admin .publishpress-caps-manage .dashboard-settings-boxes .dashboard-settings-box .dashboard-settings-control,
+body.wp-admin :is(.pp-capability-menus,.pp-sidebar-box,.ppc-sidebar-panel,.custom-table-title,.ppc-button-group label,.ppc-capabilities-tabs > ul > li),
+body.wp-admin .pp-capability-menus-wrapper :is(.code-mirror-before,.code-mirror-after,.code-mirror-before div,.code-mirror-after div) {
+ background:var(--la-panel)!important;color:var(--la-soft)!important;border-color:var(--la-line)!important;
+}
+body.wp-admin .publishpress-caps-manage .dashboard-settings-boxes .dashboard-settings-box .dashboard-settings-control {
+ background:var(--la-input)!important;
+}
+body.wp-admin :is(.publishpress-caps-manage,.pp-capability-menus-wrapper,#ppc-capabilities-wrapper) :is(h1,h2,h3,h4,label,.frontend-feature-entry) {
+ color:var(--la-text)!important;
+}
+body.wp-admin #ppc-capabilities-wrapper .ppc-capabilities-tabs > ul > li.ppc-capabilities-tab-active,
+body.wp-admin .ppc-button-group label.selected,
+body.wp-admin ul.ppc-redirects-tab li.active a {
+ background:var(--la-line)!important;color:var(--la-accent-hover)!important;border-color:var(--la-accent)!important;
+}
+body.wp-admin .ppc-switch-button .switch input:checked + .slider {background-color:var(--la-accent)!important;}
+body.wp-admin .ppc-switch-button .switch .slider:before {background-color:var(--la-text)!important;}
+body.wp-admin .pp-capabilities-count-indicator {background:var(--la-line)!important;color:var(--la-text)!important;}
+body.wp-admin .pp-capability-menus-wrapper .pp-column-right .pp-sidebar-box:first-of-type ul input:disabled {
+ background:var(--la-input)!important;color:var(--la-muted)!important;
+}
+body.wp-admin .pp-capability-menus-wrapper.frontend-features .striped > tbody > :nth-child(even) {background-color:var(--la-input)!important;}
+body.wp-admin .pp-capability-menus-wrapper .admin-item-highlight {background-color:#433426!important;}
