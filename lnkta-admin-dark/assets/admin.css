@@ -1358,7 +1358,6 @@ body.wp-admin .media-frame .media-menu-item.active {
 body.wp-admin .attachment,
 body.wp-admin .attachment .attachment-preview,
 body.wp-admin .attachment .thumbnail,
-body.wp-admin .attachment .thumbnail::after,
 body.wp-admin .media-frame .attachment .attachment-preview {
   background:var(--la-panel)!important;
   border-color:var(--la-line)!important;
@@ -2065,3 +2064,34 @@ body.wp-admin .pp-capability-menus-wrapper .pp-column-right .pp-sidebar-box:firs
 }
 body.wp-admin .pp-capability-menus-wrapper.frontend-features .striped > tbody > :nth-child(even) {background-color:var(--la-input)!important;}
 body.wp-admin .pp-capability-menus-wrapper .admin-item-highlight {background-color:#433426!important;}
+
+/* v2.0.14 — Media previews: preserve native image layering, theme folder chrome. */
+body.wp-admin :is(.media-frame,.attachments-browser) .attachment .thumbnail::after {
+  background:transparent!important;
+  pointer-events:none;
+}
+body.wp-admin :is(.media-frame,.attachments-browser) .attachment .thumbnail {
+  background:#e2e2e2!important;
+}
+body.wp-admin :is(.media-frame,.attachments-browser) .attachment .thumbnail img {
+  opacity:1!important;visibility:visible!important;
+}
+body.wp-admin :is(.media-frame,.attachments-browser) .attachment .filename,
+body.wp-admin :is(.media-frame,.attachments-browser) .attachment .filename div {
+ background:var(--la-panel)!important;color:var(--la-text)!important;
+}
+body.wp-admin .media-frame .attachment .check {background:var(--la-accent)!important;}
+body.wp-admin .media-frame :is(.attachment-info,.attachment-details,.attachment-details .filename,.attachment-details .uploaded,.attachment-details .file-size,.attachment-details .dimensions,.media-frame-content,.media-frame-toolbar,.media-frame-title,.media-modal-close,.media-frame-menu,.media-frame-router) {
+ color:var(--la-soft)!important;border-color:var(--la-line)!important;
+}
+body.wp-admin .aiot-tree :is(.aiot-pad,.aiot-toolbar,.aiot-toolbar-items,.aiot-toolbar-placeholder,.aiot-fixed-header,.aiot-nodes,.aiot-node,.aiot-tree-headline,.aiot-toolbar-menu),
+body.wp-admin :is(.rml-folder-selector,.rml-attachment-filter-folder-selector,.rml-modal-container,.rml-media-modal) {
+ background-color:var(--la-panel)!important;color:var(--la-soft)!important;border-color:var(--la-line)!important;
+}
+body.wp-admin .aiot-tree :is(.aiot-node-name,.aiot-node-icon,.aiot-expander,.aiot-expander-all,.aiot-tree-headline,.anticon) {color:var(--la-soft)!important;}
+body.wp-admin .aiot-tree :is(.aiot-active,.aiot-state-hover,.aiot-search-selected) {background-color:var(--la-line)!important;color:var(--la-accent-hover)!important;}
+body.wp-admin .aiot-tree .aiot-node-count {background:var(--la-line)!important;color:var(--la-text)!important;}
+body.wp-admin .aiot-tree :is(.ant-btn,.ant-input,.aiot-split-resizer,.aiot-split-collapse),body.wp-admin .rml-folder-selector .ant-btn {
+ background:var(--la-input)!important;color:var(--la-text)!important;border-color:var(--la-line)!important;
+}
+body.wp-admin .media-frame .compat-item :is(.rml-folder-selector,.ant-btn) {background:var(--la-input)!important;color:var(--la-text)!important;border-color:var(--la-line)!important;}
