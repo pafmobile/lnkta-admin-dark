@@ -2,7 +2,7 @@
 /**
  * Plugin Name: LNKTA Admin Dark
  * Description: Flat dark WordPress admin UI with grouped Custom Posts and Plugins Options menus.
- * Version: 2.0.12
+ * Version: 2.0.13
  * Author: LNKTA
  * License: GPL-2.0-or-later
  * Update URI: https://github.com/pafmobile/lnkta-admin-dark
@@ -12,7 +12,7 @@ if (!defined('ABSPATH')) { exit; }
 require_once __DIR__ . '/includes/github-updater.php';
 
 add_action('admin_enqueue_scripts', function () {
-    wp_enqueue_style('lnkta-admin-dark', plugins_url('assets/admin.css', __FILE__), array(), '2.0.12');
+    wp_enqueue_style('lnkta-admin-dark', plugins_url('assets/admin.css', __FILE__), array(), '2.0.13');
 }, 999);
 
 add_filter('tiny_mce_before_init', function ($settings) {
@@ -159,9 +159,17 @@ add_action('admin_menu', function () {
         }
         $label = $match_name($entry[0], $slug);
         if ($label) {
-            $add_link('lnkta-plugin-options', $label, $cap, $slug);
             $matched[$label] = true;
-            // The registered page remains intact; only its sidebar entry is relocated.
+            // Preserve native menus with child pages. WordPress only supports two
+            // menu levels; moving these under another parent loses native navigation.
+            $children = isset($submenu[$slug]) && is_array($submenu[$slug]) ? $submenu[$slug] : array();
+            $distinct_children = array_filter($children, static function ($child) use ($slug) {
+                return isset($child[2]) && (string) $child[2] !== $slug;
+            });
+            if (!empty($distinct_children)) {
+                continue;
+            }
+            $add_link('lnkta-plugin-options', $label, $cap, $slug);
             unset($menu[$index]);
         }
     }
@@ -201,7 +209,7 @@ add_action('admin_menu', function () {
 
 function lnkta_admin_group_landing() {
     if (!current_user_can('read')) { wp_die(esc_html__('Sorry, you are not allowed to access this page.')); }
-    echo '<div class="wrap"><h1>Lens Archive — Admin</h1><p>Select an item from the sidebar section.</p></div>';
+    echo '<div class="wrap"><h1>LNKTA Admin Dark</h1><p>Select an item from the sidebar section.</p></div>';
 }
 
 /**
